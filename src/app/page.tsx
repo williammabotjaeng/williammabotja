@@ -1,4 +1,5 @@
 import Link from "next/link";
+import Image from "next/image";
 import OrbitalScene from "@/components/OrbitalScene";
 
 const projects = [
@@ -104,6 +105,7 @@ export default function HomePage() {
           </div>
           <div className="hero-art">
             <OrbitalScene />
+            <Image className="hero-portrait" src="/william.svg" width={300} height={300} alt="Star-etched portrait of William Mabotja" priority />
             <div className="orbit-caption"><span>EXPLORING THE SPACE BETWEEN</span><strong>IDEA &amp; IMPACT</strong></div>
             <span className="art-index">W / 01</span>
           </div>
