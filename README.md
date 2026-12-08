@@ -22,7 +22,7 @@ Inspired by space exploration and Space Odyssey centers, this portfolio creates 
 - **Styling**: Tailwind CSS
 - **Animations**: Framer Motion
 - **Type Safety**: TypeScript
-- **Deployment**: Vercel
+- **Deployment**: Azure Container Apps
 
 ### Key Components
 
@@ -36,10 +36,8 @@ Inspired by space exploration and Space Odyssey centers, this portfolio creates 
    - Filterable by technology, status, and category
    - Detailed mission briefings for each project
 
-3. **Transmission System (Contact Form)**
-   - Space-themed contact form with transmission animations
-   - Form validation and submission feedback
-   - Status indicators mimicking radio transmission
+3. **Contact**
+   - Email link to start a conversation
 
 4. **Crew Manifest (About Section)**
    - Personal information presented as crew data
@@ -51,25 +49,9 @@ Inspired by space exploration and Space Odyssey centers, this portfolio creates 
    - Interactive starfield background
    - Responsive design for all device types
 
-## Contact Form Implementation
+## Contact
 
-The "Secure Transmission Relay" contact form showcases advanced React concepts and interactive animations:
-
-### Features
-
-- Animated form state transitions using Framer Motion
-- Real-time validation with visual feedback
-- Simulated transmission process with progress indicators
-- Confirmation screen with unique transmission ID
-- Signal strength and frequency visualizations
-
-### Technical Highlights
-
-- Form state management using React hooks
-- TypeScript for type safety and code reliability
-- AnimatePresence for smooth component transitions
-- Responsive design for all device sizes
-- Accessible form controls with proper labeling
+The homepage contact link opens the visitor's email application; it does not submit a form or send email from the site.
 
 ## Project Directory Structure
 
@@ -110,7 +92,7 @@ The portfolio uses a comprehensive animation system to create an immersive exper
 
 ### Deployment Strategy
 
-The application is deployed on Vercel for optimal Next.js performance, with continuous integration ensuring updates are deployed automatically when changes are pushed to the main branch.
+The application runs as a standalone Next.js container in Azure Container Apps. GitHub Actions builds the Docker image in Azure Container Registry and deploys it on pushes to `main`. The workflow authenticates with Azure using GitHub OIDC and the `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, and `AZURE_SUBSCRIPTION_ID` repository secrets.
 
 ### Performance Optimizations
 

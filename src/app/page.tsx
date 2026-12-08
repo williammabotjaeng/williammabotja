@@ -1,275 +1,148 @@
-"use client";
+import Link from "next/link";
+import OrbitalScene from "@/components/OrbitalScene";
 
-import React, { useEffect, useState } from "react";
-import { motion } from "framer-motion";
-import { useRouter } from "next/navigation";
-import SpaceScene from "@/components/SpaceScene";
-import SpaceNavigation from "@/components/SpaceNavigation";
-import { SoundProvider, SoundToggle, useSound } from "@/components/SoundManager";
-import About from "@/components/About";
-import Experience from "@/components/Experience";
-import Skills from "@/components/Skills";
-import Projects from "@/components/Projects";
-import Contact from "@/components/Contact";
+const projects = [
+  {
+    number: "01",
+    name: "ChatView",
+    category: "Developer tools / AI",
+    description: "Take your AI coding workflow with you. Prompt your agent, review diffs and approve edits from your phone.",
+    tags: ["AI coding", "Mobile", "Developer tools"],
+    url: "https://chatview.app",
+    accent: "violet",
+  },
+  {
+    number: "02",
+    name: "BlueFillet",
+    category: "Hospitality / Digital experience",
+    description: "An immersive digital home for contemporary food with Limpopo inspiration, from signature menus to memorable events.",
+    tags: ["3D experience", "Web", "Hospitality"],
+    url: "https://bluefillet.com",
+    accent: "orange",
+  },
+  {
+    number: "03",
+    name: "PromptMenu",
+    category: "AI / Hospitality",
+    description: "An AI-powered platform for restaurants with interactive digital menus, image analysis and an assistant for menu questions.",
+    tags: ["Next.js", "Azure AI", "TypeScript"],
+    url: "https://promptmenu.xyz",
+    accent: "blue",
+  },
+  {
+    number: "04",
+    name: "TaskyCodes",
+    category: "Developer tools / Hackathon",
+    description: "A command-line tool that creates ClickUp tasks with code attachments, and a DeveloperWeek 2022 hackathon prize winner.",
+    tags: ["Node.js", "TypeScript", "CLI"],
+    url: "https://devpost.com/software/taskycodes",
+    accent: "green",
+  },
+  {
+    number: "05",
+    name: "Imperium",
+    category: "Web3 / Community",
+    description: "An exploration of decentralized project funding and community voting, developed through Bitcoin Startup Lab.",
+    tags: ["Web3", "Python", "Blockchain"],
+    url: "https://devpost.com/software/imperium-ctw5j7",
+    accent: "violet",
+  },
+  {
+    number: "06",
+    name: "Multi Roles Vendor",
+    category: "Open source / Commerce",
+    description: "A WordPress plugin that simplifies vendor role assignment for WooCommerce marketplaces.",
+    tags: ["WordPress", "WooCommerce", "PHP"],
+    url: "https://wordpress.org/plugins/multi-roles-vendor/",
+    accent: "orange",
+  },
+  {
+    number: "07",
+    name: "Morabaraba Duel",
+    category: "Game development",
+    description: "A modern take on the traditional Morabaraba game, built with Wix Velo and entered in Wix DevCon Hackathon 2022.",
+    tags: ["JavaScript", "Wix Velo", "Game"],
+    url: null,
+    accent: "blue",
+  },
+];
 
-// Fixed Scroll Indicator – now conditionally rendered based on the landing section’s visibility.
-const ScrollIndicator = () => {
-  const { playSound } = useSound();
-  
-  const handleMouseEnter = () => {
-    playSound("hover");
-  };
-  
+const experience = [
+  { period: "2026 — PRESENT", company: "RMB · FirstRand", role: "Developer", description: "Modernising internal audit applications and building secure cloud-based experiences with Next.js, Spring Boot and Microsoft Graph." },
+  { period: "2026", company: "Ampath", role: "React Native / Python Developer", description: "Built and maintained in-house mobile and web applications with React Native, Python and the wider engineering team." },
+  { period: "2025 — 2026", company: "Independent", role: "Freelance Developer", description: "Partnered with clients to bring applications to life, from cloud infrastructure and APIs to web and mobile interfaces." },
+  { period: "2024 — 2025", company: "Atlas Finance", role: "C# Developer", description: "Built automation and communication services integrating MoEngage with internal systems." },
+  { period: "2023 — 2024", company: "iOCO AppDev", role: "React Native Developer", description: "Contributed to the MyMTN NextGen mobile app and MTN Experience Manager." },
+];
+
+const skills = [
+  { label: "FRONTEND & MOBILE", items: "React · Next.js · TypeScript · React Native · Flutter" },
+  { label: "BACKEND & DATA", items: "Python · Django · Java · Spring Boot · C# · PostgreSQL" },
+  { label: "CLOUD & AI", items: "Azure · AWS · OpenShift · Kubernetes · GenAI" },
+];
+
+export default function HomePage() {
   return (
-    <motion.div 
-      className="fixed bottom-10 left-1/2 transform -translate-x-1/2 flex flex-col items-center text-white z-30"
-      initial={{ opacity: 0, y: 20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: 1.2, duration: 0.8 }}
-      onMouseEnter={handleMouseEnter}
-    >
-      <motion.div
-        className="w-8 h-14 border-2 border-white border-opacity-60 rounded-full mb-2 flex justify-center p-1"
-        whileHover={{ scale: 1.05, borderColor: "rgba(255,255,255,0.9)" }}
-      >
-        <motion.div
-          className="w-1.5 h-3 bg-white bg-opacity-80 rounded-full"
-          animate={{ 
-            y: [0, 24, 0],
-            opacity: [0.7, 1, 0.7]
-          }}
-          transition={{ 
-            repeat: Infinity, 
-            duration: 2, 
-            ease: "easeInOut" 
-          }}
-        />
-      </motion.div>
-      <motion.p
-        className="text-sm font-light tracking-wider"
-        animate={{ opacity: [0.6, 0.9, 0.6] }}
-        transition={{ repeat: Infinity, duration: 3 }}
-      >
-        Scroll to explore
-      </motion.p>
-    </motion.div>
-  );
-};
+    <div className="portfolio">
+      <a className="skip-link" href="#main">Skip to content</a>
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="William Mabotja, home"><span className="brand-mark">W<span>.</span></span><span className="brand-name">WILLIAM<br />MABOTJA</span></a>
+        <nav className="site-nav" aria-label="Main navigation">
+          <a href="#projects">Work</a><a href="#about">About</a><a href="#experience">Experience</a>
+        </nav>
+        <a className="header-contact" href="#contact">Let&apos;s talk <span aria-hidden="true">↗</span></a>
+      </header>
 
-const StarField = () => {
-  return (
-    <div className="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-      {Array.from({ length: 100 }).map((_, i) => {
-        const size = Math.random() * 2 + 1;
-        const animationDuration = Math.random() * 4 + 3;
-        return (
-          <motion.div
-            key={i}
-            className="absolute bg-white rounded-full"
-            style={{
-              width: size,
-              height: size,
-              left: `${Math.random() * 100}%`,
-              top: `${Math.random() * 100}%`,
-            }}
-            animate={{
-              opacity: [0.2, 0.8, 0.2],
-              scale: [1, 1.2, 1],
-            }}
-            transition={{
-              duration: animationDuration,
-              repeat: Infinity,
-              repeatType: "reverse",
-              delay: Math.random() * 5,
-            }}
-          />
-        );
-      })}
+      <main id="main">
+        <section className="hero shell" id="home">
+          <div className="hero-copy">
+            <p className="eyebrow"><span className="status-dot" /> INDEPENDENT MIND. INFINITE POSSIBILITIES.</p>
+            <h1>Building for<br /><em>what&apos;s next.</em></h1>
+            <p className="hero-description">I&apos;m William, a software developer turning bold ideas into digital experiences that feel a little out of this world.</p>
+            <div className="hero-actions"><a className="button button-primary" href="#projects">Explore my work <span aria-hidden="true">↗</span></a><a className="text-link" href="#about">A little about me <span aria-hidden="true">↓</span></a></div>
+            <nav className="hero-shortcuts" aria-label="Explore portfolio pages"><span>EXPLORE /</span><Link href="/cv-resume">CV</Link><Link href="/experience">Experience</Link><Link href="/certifications">Certifications</Link><Link href="/achievements">Achievements</Link></nav>
+          </div>
+          <div className="hero-art">
+            <OrbitalScene />
+            <div className="orbit-caption"><span>EXPLORING THE SPACE BETWEEN</span><strong>IDEA &amp; IMPACT</strong></div>
+            <span className="art-index">W / 01</span>
+          </div>
+          <div className="hero-foot"><span>SOFTWARE · CLOUD · CREATIVE CODE</span><span>SCROLL TO EXPLORE <span aria-hidden="true">↓</span></span></div>
+        </section>
+
+        <section className="section shell projects-section" id="projects">
+          <div className="section-heading"><div><p className="eyebrow"><span className="section-number">01 /</span> SELECTED WORK</p><h2>Ideas in <em>motion.</em></h2></div><p>A collection of products, experiments and experiences built for the real world.</p></div>
+          <div className="project-grid">
+            {projects.map((project) => (
+              <article className={`project-card project-${project.accent}`} key={project.name}>
+                <div className="project-top"><span>{project.category}</span><span>{project.number} / 07</span></div>
+                <div className="project-symbol" aria-hidden="true"><span>✳</span></div>
+                <div className="project-content"><h3>{project.name}</h3><p>{project.description}</p><div className="project-bottom"><div className="tags">{project.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>{project.url && <a className="project-link" href={project.url} target="_blank" rel="noopener noreferrer" aria-label={`Visit ${project.name} (opens in a new tab)`}>↗</a>}</div></div>
+              </article>
+            ))}
+          </div>
+        </section>
+
+        <section className="section about-section" id="about">
+          <div className="shell about-grid">
+            <div><p className="eyebrow"><span className="section-number">02 /</span> THE PERSON BEHIND THE PIXELS</p><h2>Curiosity is<br /><em>my compass.</em></h2></div>
+            <div className="about-copy"><p className="about-lead">Developer by craft.<br />Explorer by nature.</p><p>I&apos;m a self-taught software developer based in South Africa, working across web, mobile, cloud and AI. I love making complex things feel simple, useful and surprisingly human.</p><p>From financial services and telecommunications to independent products, I bring curiosity and a builder&apos;s mindset to every challenge.</p><div className="about-links"><Link className="text-link" href="/about">My story <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/cv-resume">View my CV <span aria-hidden="true">↗</span></Link></div></div>
+          </div>
+        </section>
+
+        <section className="section shell" id="experience">
+          <div className="section-heading"><div><p className="eyebrow"><span className="section-number">03 /</span> THE JOURNEY SO FAR</p><h2>Always <em>evolving.</em></h2></div><p>Different teams, different challenges, one constant: making things better through technology.</p></div>
+          <div className="experience-list">{experience.map((item) => <article className="experience-row" key={item.company}><p className="experience-period">{item.period}</p><div><h3>{item.company}</h3><p className="experience-role">{item.role}</p></div><p className="experience-description">{item.description}</p></article>)}</div>
+          <div className="about-links"><Link className="button button-outline" href="/cv-resume">Explore the full CV <span aria-hidden="true">↗</span></Link><Link className="text-link" href="/experience">Explore the 3D career universe ↗</Link><Link className="text-link" href="/achievements">Achievements ↗</Link></div>
+        </section>
+
+        <section className="section skills-section" id="skills">
+          <div className="shell"><div className="section-heading"><div><p className="eyebrow"><span className="section-number">04 /</span> THE TOOLKIT</p><h2>Built to <em>build.</em></h2></div><p>A versatile toolkit for taking ideas from first sketch to production.</p></div><div className="skills-grid">{skills.map((skill) => <div className="skill-card" key={skill.label}><span>{skill.label}</span><p>{skill.items}</p></div>)}</div><div className="credentials"><span>MICROSOFT AZURE · FOUNDATIONAL C# · PCEP PYTHON</span><Link href="/certifications">Explore certifications ↗</Link></div></div>
+        </section>
+
+        <section className="section shell contact-section" id="contact"><p className="eyebrow"><span className="section-number">05 /</span> WHAT&apos;S NEXT?</p><h2>Let&apos;s make<br /><em>something matter.</em></h2><p>Have an idea, a challenge, or just want to say hello? I&apos;d love to hear from you.</p><a className="button button-primary" href="mailto:info@williammabotja.me">Start a conversation <span aria-hidden="true">↗</span></a></section>
+      </main>
+      <footer className="site-footer shell"><span>WILLIAM MABOTJA © {new Date().getFullYear()}</span><span>MADE ON EARTH. INSPIRED BY THE UNIVERSE.</span><a href="#home">BACK TO TOP ↑</a></footer>
     </div>
   );
-};
-
-// ProfileHeader now uses relative positioning so it appears only inside the "home" block.
-const ProfileHeader = () => {
-  
-  const router = useRouter();
-
-  return (
-    <motion.div
-      className="relative mt-10 ml-10 md:ml-16 z-20 max-w-md"
-      initial={{ opacity: 0, x: -50 }}
-      animate={{ opacity: 1, x: 0 }}
-      transition={{ duration: 1, delay: 0.3 }}
-    >
-      <motion.div 
-        className="relative"
-        whileHover={{ scale: 1.02 }}
-      >
-        <motion.h1
-          className="text-4xl md:text-5xl lg:text-6xl font-bold bg-gradient-to-r from-blue-400 via-purple-500 to-indigo-400 bg-clip-text text-transparent"
-        >
-          WillIAm Mabotja
-        </motion.h1>
-        <motion.div 
-          className="h-1 w-24 bg-blue-500 mt-2 rounded-full"
-          initial={{ width: 0 }}
-          animate={{ width: "5rem" }}
-          transition={{ duration: 1, delay: 1 }}
-        />
-      </motion.div>
-      
-      <motion.p
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 0.9 }}
-        transition={{ delay: 0.8, duration: 1 }}
-        className="mt-6 text-gray-300 text-sm md:text-base lg:text-lg max-w-sm"
-      >
-        Explore my cosmic CV – navigate through the orbital menu to discover my Achievements,
-        Certifications, Experience, Skills, Projects, and Achievements.
-      </motion.p>
-      
-      <motion.div
-        className="flex mt-8 space-x-4"
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-      >
-        <motion.button
-          className="px-5 py-2 bg-blue-600 hover:bg-blue-700 rounded-full text-white text-sm font-medium flex items-center transition-all duration-300"
-          whileHover={{ scale: 1.05, boxShadow: "0 0 15px rgba(59, 130, 246, 0.5)" }}
-          whileTap={{ scale: 0.98 }}
-          onClick={() => router.push("/certifications")}
-        >
-          <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <path d="M6 6V5a3 3 0 013-3h2a3 3 0 013 3v1h2a2 2 0 012 2v3.57A22.952 22.952 0 0110 13a22.95 22.95 0 01-8-1.43V8a2 2 0 012-2h2zm2-1a1 1 0 011-1h2a1 1 0 011 1v1H8V5zm1 5a1 1 0 011-1h.01a1 1 0 110 2H10a1 1 0 01-1-1z" />
-            <path d="M2 13.692V16a2 2 0 002 2h12a2 2 0 002-2v-2.308A24.974 24.974 0 0110 15c-2.796 0-5.487-.46-8-1.308z" />
-          </svg>
-          Certifications
-        </motion.button>
-        <motion.button
-          className="px-5 py-2 bg-transparent border border-white border-opacity-30 hover:border-opacity-100 rounded-full text-white text-sm font-medium flex items-center transition-all duration-300"
-          whileHover={{ scale: 1.05, opacity: 1 }}
-          whileTap={{ scale: 0.98 }}
-          onClick={() => router.push("/achievements")}
-        >
-          <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
-            <path fillRule="evenodd" d="M14.243 5.757a6 6 0 10-.986 9.284 1 1 0 111.087 1.678A8 8 0 1118 10a3 3 0 01-4.8 2.401A4 4 0 1114 10a1 1 0 102 0c0-1.537-.586-3.07-1.757-4.243zM12 10a2 2 0 10-4 0 2 2 0 004 0z" clipRule="evenodd" />
-          </svg>
-          Achievements
-        </motion.button>
-      </motion.div>
-    </motion.div>
-  );
-};
-
-const HomePage = () => {
-  const router = useRouter();
-  const [isHomeVisible, setIsHomeVisible] = useState(true);
-
-  // Use Intersection Observer to track if #home is in view.
-  useEffect(() => {
-    const homeElement = document.getElementById("home");
-    if (!homeElement) return;
-    const observer = new IntersectionObserver(
-      (entries) => {
-        setIsHomeVisible(entries[0].isIntersecting);
-      },
-      { threshold: 0.5 }
-    );
-    observer.observe(homeElement);
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
-    document.body.style.overflow = "auto";
-    document.body.style.backgroundColor = "black";
-    return () => {
-      document.body.style.overflow = "";
-      document.body.style.backgroundColor = "";
-    };
-  }, []);
-
-  return (
-    <SoundProvider>
-      <div className="font-sans text-white bg-black min-h-screen overflow-x-hidden relative">
-        {/* Fixed Overlays */}
-        <StarField />
-        <SpaceScene />
-        <SpaceNavigation />
-        
-        {/* Render the Scroll Indicator only if the home section is in view */}
-        {isHomeVisible && <ScrollIndicator />}
-        
-        <main className="relative z-10">
-          {/* Home Content */}
-          <div id="home" className="h-screen flex flex-col justify-center">
-            <ProfileHeader />
-          </div>
-          
-          {/* About Content */}
-          <div id="about" className="min-h-screen flex items-center justify-center">
-            <motion.div
-              className="w-full max-w-4xl px-4"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <About />
-            </motion.div>
-          </div>
-          
-          {/* Experience Content */}
-          <div id="experience" className="min-h-screen flex items-center justify-center">
-            <motion.div
-              className="w-full max-w-4xl px-4"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Experience />
-            </motion.div>
-          </div>
-          
-          {/* Additional Content Blocks */}
-          <div id="skills" className="min-h-screen flex items-center justify-center">
-          <motion.div
-              className="w-full max-w-4xl px-4"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Skills />
-            </motion.div>
-          </div>
-          <div id="projects" className="min-h-screen flex items-center justify-center">
-            <motion.div
-              className="w-full max-w-4xl px-4"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Projects />
-            </motion.div>
-          </div>
-          <div id="contact" className="min-h-screen flex items-center justify-center">
-            <motion.div
-              className="w-full max-w-4xl px-4"
-              initial={{ opacity: 0, y: 50 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.2 }}
-              viewport={{ once: true }}
-            >
-              <Contact />
-            </motion.div>
-          </div>
-        </main>
-      </div>
-    </SoundProvider>
-  );
-};
-
-export default HomePage;
+}

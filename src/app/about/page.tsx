@@ -141,9 +141,9 @@ const cosmicJourneyChapters = [
     orbitSpeed: 0.0003
   },
   {
-    title: "Current Constellation: The Freelance Return",
+    title: "Current Constellation: Building at RMB",
     period: "The Present Era",
-    description: "Now, the cosmic being WillIAm has returned to the vast freelance universe, offering his accumulated wisdom and powers to those worthy of his digital craftsmanship. Across the multiverse, entities seek his abilities to transform their digital presence.",
+    description: "William now works in Group Internal Audit at RMB, modernising applications and building secure cloud-based experiences with Next.js, Java and Microsoft Graph.",
     color: "#3f51b5", // Indigo for current state
     size: 9,
     position: [-10, 0, -30] as [number, number, number],

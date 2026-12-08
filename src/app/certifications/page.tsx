@@ -19,6 +19,32 @@ const williamSVGPath = "/william.svg";
 // Microsoft certification data
 const certifications = [
   {
+    title: "Foundational C# with Microsoft",
+    date: "August 2026",
+    description: "Core C# concepts and principles",
+    color: "#a78bfa",
+    size: 3,
+    position: [20, 8, -15] as [number, number, number],
+    rotation: 0.005,
+    asteroids: 15,
+    asteroidColor: "#c4b5fd",
+    beltRadius: 6,
+    beltWidth: 2
+  },
+  {
+    title: "PCEP - Certified Entry-Level Python Programmer",
+    date: "April 2025",
+    description: "Python programming fundamentals",
+    color: "#2dd4bf",
+    size: 3,
+    position: [-20, 8, 0] as [number, number, number],
+    rotation: 0.005,
+    asteroids: 15,
+    asteroidColor: "#99f6e4",
+    beltRadius: 6,
+    beltWidth: 2
+  },
+  {
     title: "Azure Data Scientist Associate",
     date: "December 2023",
     description: "Developing Microsoft Azure Data Solutions",
